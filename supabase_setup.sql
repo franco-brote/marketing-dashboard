@@ -1,5 +1,12 @@
 -- ── Crear tablas ──────────────────────────────────────────────────────────────
 
+-- Persistent cache for Windsor API responses (avoids re-fetching on every serverless invocation)
+create table if not exists windsor_cache (
+  cache_key  text        primary key,
+  data       jsonb       not null,
+  fetched_at timestamptz not null default now()
+);
+
 create table if not exists budgets (
   campaign_id   text    not null,
   year          integer not null,
